@@ -341,6 +341,15 @@ function updateEffect(actor: RoundedWindowActor) {
         }
     });
 
+    // Clip the shadow to the same area as the window, so that it isn't visible
+    // where the window is cut off (e.g. on the adjacent monitor with PaperWM).
+    if (actor.hasClip) {
+        const [x, y, width, height] = actor.get_clip();
+        shadow.set_clip(x - offsets[0], y - offsets[1], width, height);
+    } else {
+        shadow.remove_clip();
+    }
+
     refreshShadow(actor);
 }
 
